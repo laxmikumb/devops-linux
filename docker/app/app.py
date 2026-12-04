@@ -29,3 +29,21 @@ def products():
         return jsonify(rows)
     finally:
         conn.close()
+
+
+# log the client IP that Nginx forwards (CI/CD task, Nginx block 2)
+from flask import request as _request
+
+
+@app.before_request
+def _log_client_ip():
+    print(
+        "client real_ip=%s forwarded_for=%s remote_addr=%s path=%s"
+        % (
+            _request.headers.get("X-Real-IP", "-"),
+            _request.headers.get("X-Forwarded-For", "-"),
+            _request.remote_addr,
+            _request.path,
+        ),
+        flush=True,
+    )
