@@ -1,3 +1,8 @@
 *.log
 .env
 backups/
+
+# TLS keys and certificates
+cicd/nginx-practice/certs/
+docker/nginx/certs/
+*.key
